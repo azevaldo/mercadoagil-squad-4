@@ -10,14 +10,13 @@ import { validar } from '../../schemas/validar.js';
 
 const paraPedido = (pedido) => {
   const resumo = pedido.resumo();
-  if (!resumo.ok) return resumo;
 
-  return sucesso({
+  return {
     id: pedido.id,
     cliente: pedido.cliente.nome,
     status: pedido.status,
     total: resumo.dados.total,
-  });
+  };
 };
 
 export class PedidosService {
@@ -153,9 +152,7 @@ export class PedidosService {
   }
 
   listarPedidos() {
-    const resultados = this.#pedidos.map(paraPedido);
-    const erro = resultados.find(({ ok }) => !ok);
-    return erro ?? sucesso(resultados.map(({ dados }) => dados));
+    return sucesso(this.#pedidos.map(paraPedido));
   }
 
   aplicarCupom(pedidoId, codigo) {
