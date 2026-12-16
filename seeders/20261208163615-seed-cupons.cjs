@@ -2,32 +2,37 @@
 
 module.exports = {
   async up(queryInterface) {
+    const dataValidade = new Date();
+    dataValidade.setFullYear(dataValidade.getFullYear() + 1);
+
+    const validade = dataValidade.toISOString().slice(0, 10);
+
     await queryInterface.bulkInsert('cupons', [
       {
-        codigo: 'BEMVINDO10',
+        codigo: 'DESCONTO10',
         tipo: 'percentual',
         valor: 10.00,
-        validade: '2030-12-31',
+        validade: validade,
         valor_minimo: 100.00,
-        cumulativo: true,
+        cumulativo: false,
         ativo: true,
       },
       {
-        codigo: 'PDA15',
+        codigo: 'MENOS20',
         tipo: 'fixo',
-        valor: 15.00,
-        validade: '2030-12-31',
+        valor: 20.00,
+        validade: validade,
         valor_minimo: 150.00,
-        cumulativo: true,
+        cumulativo: false,
         ativo: true,
       },
       {
-        codigo: 'FRETEZERO',
+        codigo: 'FRETEGRATIS',
         tipo: 'frete',
         valor: 0.00,
-        validade: '2030-12-31',
-        valor_minimo: 0.00,
-        cumulativo: false,
+        validade: validade,
+        valor_minimo: 80.00,
+        cumulativo: true,
         ativo: true,
       },
     ]);
@@ -37,9 +42,9 @@ module.exports = {
     await queryInterface.bulkDelete('cupons', {
       codigo: {
         [Sequelize.Op.in]: [
-          'BEMVINDO10',
-          'PDA15',
-          'FRETEZERO',
+          'DESCONTO10',
+          'MENOS20',
+          'FRETEGRATIS',
         ],
       },
     });
