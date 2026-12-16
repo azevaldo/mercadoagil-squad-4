@@ -15,22 +15,22 @@ module.exports = {
 
     await queryInterface.bulkInsert('clientes', [
       {
-        usuario_id: buscarId('maria.santos@example.com'),
-        nome: 'Maria Santos',
-        cpf: '52998224725',
-        uf: 'BA',
-      },
-      {
-        usuario_id: buscarId('joao.lima@example.com'),
-        nome: 'Joao Lima',
-        cpf: '11144477735',
-        uf: 'PR',
-      },
-      {
-        usuario_id: buscarId('ana.costa@example.com'),
-        nome: 'Ana Costa',
-        cpf: '12345678909',
+        usuario_id: buscarId('cliente1@mercadoagil.example'),
+        nome: 'Ana Silva',
+        cpf: '00000000001',
         uf: 'SP',
+      },
+      {
+        usuario_id: buscarId('cliente2@mercadoagil.example'),
+        nome: 'Mariana Santos',
+        cpf: '00000000002',
+        uf: 'MG',
+      },
+      {
+        usuario_id: buscarId('cliente3@mercadoagil.example'),
+        nome: 'Pedro Oliveira',
+        cpf: '00000000003',
+        uf: 'BA',
       },
     ]);
   },
@@ -39,9 +39,9 @@ module.exports = {
     await queryInterface.bulkDelete('clientes', {
       cpf: {
         [Sequelize.Op.in]: [
-          '52998224725',
-          '11144477735',
-          '12345678909',
+          '00000000001',
+          '00000000002',
+          '00000000003',
         ],
       },
     });

@@ -116,27 +116,3 @@ const idProdutoSchema = z.preprocess(
 export const produtoIdSchema = z.object({
   produtoId: idProdutoSchema,
 });
-// Schema de cadastro de produtos da API REST
-export const criarProdutoSchema = z.strictObject({
-  nome: produtoSchema.shape.nome,
-
-  preco: precoSchema.refine(
-    (valor) =>
-      valor >= 0.01 && Math.abs(valor * 100 - Math.round(valor * 100)) < 1e-8,
-    'O preço deve ser de pelo menos R$ 0,01 e possuir até duas casas decimais.',
-  ),
-
-  categoria_id: idProdutoSchema,
-
-  estoque: quantidadeSchema.refine(
-    (valor) => valor <= 2147483647,
-    'O estoque ultrapassa o limite permitido.',
-  ),
-});
-// Schema de atualização parcial de produtos da API REST
-export const atualizarProdutoSchema = criarProdutoSchema
-  .partial()
-  .refine(
-    (dados) => Object.keys(dados).length > 0,
-    'Informe pelo menos um campo para atualizar.',
-  );
