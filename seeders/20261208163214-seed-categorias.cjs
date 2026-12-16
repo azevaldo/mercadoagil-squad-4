@@ -4,18 +4,28 @@ module.exports = {
   async up(queryInterface) {
     await queryInterface.bulkInsert('categorias', [
       {
-        nome: 'Eletronicos',
+        nome: 'eletronicos',
         aliquota: 12.00,
         comissao: 8.00,
       },
       {
-        nome: 'Casa e Decoracao',
-        aliquota: 10.00,
+        nome: 'livros',
+        aliquota: 0.00,
         comissao: 15.00,
       },
       {
-        nome: 'Moda',
+        nome: 'alimentos',
+        aliquota: 5.00,
+        comissao: 10.00,
+      },
+      {
+        nome: 'vestuario',
         aliquota: 8.00,
+        comissao: 12.00,
+      },
+      {
+        nome: 'casa',
+        aliquota: 10.00,
         comissao: 10.00,
       },
     ]);
@@ -25,9 +35,11 @@ module.exports = {
     await queryInterface.bulkDelete('categorias', {
       nome: {
         [Sequelize.Op.in]: [
-          'Eletronicos',
-          'Casa e Decoracao',
-          'Moda',
+          'eletronicos',
+          'livros',
+          'alimentos',
+          'vestuario',
+          'casa',
         ],
       },
     });

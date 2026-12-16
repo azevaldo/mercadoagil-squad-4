@@ -15,19 +15,19 @@ module.exports = {
 
     await queryInterface.bulkInsert('vendedores', [
       {
-        usuario_id: buscarId('vendedor1@mercadoagil.example'),
-        nome_loja: 'Tech Store',
-        cnpj: '00000000000001',
+        usuario_id: buscarId('contato@techbahia.example.com'),
+        nome_loja: 'TechBahia',
+        cnpj: '11222333000181',
       },
       {
-        usuario_id: buscarId('vendedor2@mercadoagil.example'),
-        nome_loja: 'Casa & Conforto',
-        cnpj: '00000000000002',
+        usuario_id: buscarId('contato@livrariasol.example.com'),
+        nome_loja: 'Livraria Sol',
+        cnpj: '45723174000110',
       },
       {
-        usuario_id: buscarId('vendedor3@mercadoagil.example'),
-        nome_loja: 'Moda Express',
-        cnpj: '00000000000003',
+        usuario_id: buscarId('contato@casaverde.example.com'),
+        nome_loja: 'Casa Verde',
+        cnpj: '04252011000110',
       },
     ]);
   },
@@ -36,9 +36,9 @@ module.exports = {
     await queryInterface.bulkDelete('vendedores', {
       cnpj: {
         [Sequelize.Op.in]: [
-          '00000000000001',
-          '00000000000002',
-          '00000000000003',
+          '11222333000181',
+          '45723174000110',
+          '04252011000110',
         ],
       },
     });

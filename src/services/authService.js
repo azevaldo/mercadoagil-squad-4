@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { ErroHttp } from '../middlewares/erros.js';
 import { sequelize } from '../config/db.js';
 import { Usuario, Cliente, Vendedor } from '../models/sequelize/index.js';
 
@@ -10,9 +11,11 @@ function limparDigitos(valor) {
 }
 
 function criarErro(status, mensagem) {
-  const err = new Error(mensagem);
-  err.status = status;
-  return err;
+  if (status >= 500) {
+    return Object.assign(new Error(mensagem), { status });
+  }
+
+  return new ErroHttp(status, mensagem);
 }
 
 function gerarTokenJWT(usuario) {
@@ -30,13 +33,16 @@ function gerarTokenJWT(usuario) {
     segredo,
     {
       expiresIn: process.env.JWT_EXPIRES_IN || '24h',
-    }
+    },
   );
 }
 
 export async function registrarUsuario(dados) {
   if (dados.papel === 'admin') {
-    throw criarErro(403, 'Não é permitido criar utilizador admin pelo registo público');
+    throw criarErro(
+      403,
+      'Não é permitido criar utilizador admin pelo registo público',
+    );
   }
 
   const emailNormalizado = dados.email.trim().toLowerCase();
@@ -59,7 +65,7 @@ export async function registrarUsuario(dados) {
         senha: senhaHash,
         papel: dados.papel,
       },
-      { transaction: t }
+      { transaction: t },
     );
 
     if (dados.papel === 'cliente') {
@@ -83,7 +89,7 @@ export async function registrarUsuario(dados) {
           cpf: cpfLimpo,
           uf: ufLimpa,
         },
-        { transaction: t }
+        { transaction: t },
       );
 
       // Remove cpf explicitamente antes de montar a resposta
@@ -115,7 +121,7 @@ export async function registrarUsuario(dados) {
         nome_loja: dados.nome_loja.trim(),
         cnpj: cnpjLimpo,
       },
-      { transaction: t }
+      { transaction: t },
     );
 
     return {
@@ -143,6 +149,7 @@ export async function autenticarUsuario({ email, senha }) {
   }
 
   const senhaValida = await bcrypt.compare(senha, usuario.senha);
+
   if (!senhaValida) {
     throw criarErro(401, 'E-mail ou palavra-passe inválidos');
   }
